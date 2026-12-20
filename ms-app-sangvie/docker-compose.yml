@@ -1,0 +1,8 @@
+# Outils nécessaires en local : RabbitMQ (messages) et Mailpit (boîte email de test)
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["1025:1025", "8025:8025"]

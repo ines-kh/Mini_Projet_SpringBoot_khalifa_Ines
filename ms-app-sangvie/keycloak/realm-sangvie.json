@@ -1,0 +1,175 @@
+{
+  "realm": "springboot-ms-sangvie",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "composite": true,
+        "composites": {
+          "client": {
+            "sangvie-auth": [
+              "client_admin"
+            ]
+          }
+        }
+      },
+      {
+        "name": "HOPITAL",
+        "composite": true,
+        "composites": {
+          "client": {
+            "sangvie-auth": [
+              "client_hopital"
+            ]
+          }
+        }
+      },
+      {
+        "name": "DONNEUR",
+        "composite": true,
+        "composites": {
+          "client": {
+            "sangvie-auth": [
+              "client_donneur"
+            ]
+          }
+        }
+      },
+      {
+        "name": "SERVICE",
+        "composite": true,
+        "composites": {
+          "client": {
+            "sangvie-auth": [
+              "client_service"
+            ]
+          }
+        }
+      },
+      {
+        "name": "default-roles-springboot-ms-sangvie",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "DONNEUR"
+          ]
+        }
+      }
+    ],
+    "client": {
+      "sangvie-auth": [
+        {
+          "name": "client_admin"
+        },
+        {
+          "name": "client_hopital"
+        },
+        {
+          "name": "client_donneur"
+        },
+        {
+          "name": "client_service"
+        }
+      ]
+    }
+  },
+  "defaultRole": {
+    "name": "default-roles-springboot-ms-sangvie"
+  },
+  "clients": [
+    {
+      "clientId": "sangvie-auth",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    },
+    {
+      "clientId": "sangvie-service",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "secret-local-sangvie-service",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@sangvie.local",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "SangVie",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "hopital",
+      "email": "hopital@sangvie.local",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Farhat",
+      "lastName": "Hached",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "hopital123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "HOPITAL"
+      ]
+    },
+    {
+      "username": "donneur",
+      "email": "donneur@sangvie.local",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Sami",
+      "lastName": "Ben Ali",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "donneur123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DONNEUR"
+      ]
+    },
+    {
+      "username": "service-account-sangvie-service",
+      "enabled": true,
+      "serviceAccountClientId": "sangvie-service",
+      "realmRoles": [
+        "SERVICE"
+      ]
+    }
+  ]
+}
