@@ -17,6 +17,13 @@ public class AlerteStockListener {
     /** Appelé automatiquement à chaque message arrivé dans la file. */
     @RabbitListener(queues = RabbitConfig.QUEUE)
     public void recevoir(AlerteStockEvent alerte) {
+        // Affichage dans la console, pour suivre le message reçu
+        System.out.println("Nouvelle alerte de sang reçue !");
+        System.out.println("Demande : " + alerte.getDemandeId());
+        System.out.println("Hôpital : " + alerte.getHopital() + " (" + alerte.getVille() + ")");
+        System.out.println("Groupe : " + alerte.getGroupe());
+        System.out.println("Quantité : " + alerte.getQuantite());
+        System.out.println("Urgente : " + (alerte.isUrgente() ? "oui" : "non"));
         service.alerter(alerte);
     }
 }

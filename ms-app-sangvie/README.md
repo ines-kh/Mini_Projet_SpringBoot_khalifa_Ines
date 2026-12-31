@@ -21,7 +21,7 @@ Chaque service est un projet Maven indépendant, avec son propre `pom.xml` (doss
 
 ## Prérequis
 
-JDK 17, MySQL/MariaDB de XAMPP (utilisateur `root`), Keycloak sur le port 8087, Docker, Node.js.
+JDK 17, MySQL de XAMPP (utilisateur `root`), Keycloak sur le port 8087, Docker, Node.js.
 
 ## Démarrage
 
@@ -39,6 +39,7 @@ JDK 17, MySQL/MariaDB de XAMPP (utilisateur `root`), Keycloak sur le port 8087, 
 | admin | admin123 | ADMIN |
 | hopital | hopital123 | HOPITAL |
 | donneur | donneur123 | DONNEUR |
+| donneur2 (Amal Trabelsi, à créer par inscription) | donneur123 | DONNEUR |
 
 Une inscription sur la page de connexion crée un compte DONNEUR.
 
