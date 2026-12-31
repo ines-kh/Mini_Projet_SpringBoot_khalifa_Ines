@@ -110,7 +110,7 @@ Chaque service est un projet Maven indépendant, avec son propre `pom.xml` (doss
 | hopital-service | 8085 | hôpitaux |
 | centre-service | 8086 | centres de collecte |
 
-### Rôles (comme au TP5)
+### Rôles
 
 Chaque rôle du realm est associé à un rôle du client `sangvie-auth` :
 ADMIN → client_admin, HOPITAL → client_hopital, DONNEUR → client_donneur, SERVICE → client_service.
